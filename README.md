@@ -6,11 +6,10 @@
 
 DartLab est une plateforme web interactive permettant d'apprendre le langage Dart à travers :
 
-- Un **cours complet** au format Markdown (3259 lignes)
-- Des **exercices pratiques** avec correction automatique
-- Des **quiz** interactifs
-- Un **éditeur de code** intégré avec exécution simulée
+- Un **cours complet** au format Markdown (3259 lignes, 28 chapitres)
+- Des **exercices pratiques** avec éditeur de code intégré
 - Un **système de progression** sauvegardé localement
+- Une **interface moderne** et responsive
 
 ## 📚 Structure du Repository
 
@@ -18,14 +17,15 @@ DartLab est une plateforme web interactive permettant d'apprendre le langage Dar
 /workspace
 ├── cours_dart_complet.md    # Source pédagogique principale (3259 lignes)
 ├── README.md                # Ce fichier
+├── setup_dartlab.sh         # Script d'installation automatique
 ├── main.dart                # Exemple de code Dart
-├── application/             # Application web DartLab
+├── dartlab/                 # Application web DartLab
 │   ├── src/
-│   │   ├── components/      # Composants React (Layout)
-│   │   ├── pages/           # Pages (Dashboard, Cours, Exercices, Quiz)
-│   │   ├── services/        # Services (progression, runner Dart)
-│   │   ├── data/            # Données du cours (Markdown parser, exercices, quiz)
-│   │   └── types/           # Types TypeScript
+│   │   ├── components/      # Composants React (Exercise editor)
+│   │   ├── pages/           # Pages (Dashboard, Cours, Exercices)
+│   │   ├── utils/           # Services (progression, runner Dart)
+│   │   └── data/            # Parser Markdown et données
+│   ├── public/              # Fichiers statiques (cours Markdown)
 │   ├── dist/                # Build de production
 │   └── package.json
 ├── coursDart.md             # Prompt original du cours (référence)
@@ -44,8 +44,8 @@ Le fichier `cours_dart_complet.md` contient un cours progressif couvrant 28 chap
 ### NIVEAU 1 — Fondamentaux (Chapitres 4-7)
 - Variables et types
 - Opérateurs
-- Conditions
-- Boucles
+- Conditions (if, else, switch-case)
+- Boucles (for, while, do-while)
 
 ### NIVEAU 2 — Programmation structurée (Chapitres 8-11)
 - Fonctions
@@ -83,9 +83,7 @@ cours_dart_complet.md (source)
 │  ├─────────────────┤  │
 │  │     Cours       │  │ → Navigation par chapitres, rendu Markdown
 │  ├─────────────────┤  │
-│  │   Exercices     │  │ → Éditeur, exécution, tests, indices
-│  ├─────────────────┤  │
-│  │      Quiz       │  │ → QCM interactifs avec explications
+│  │   Exercices     │  │ → Éditeur Monaco, exécution, indices
 │  └─────────────────┘  │
 └───────────────────────┘
         ↓
@@ -95,12 +93,12 @@ cours_dart_complet.md (source)
 ## 🛠️ Stack Technique
 
 ### Frontend
-- **React 18** + **TypeScript** — Interface utilisateur
+- **React 19** + **TypeScript** — Interface utilisateur
 - **Vite** — Build tool rapide
-- **Tailwind CSS** — Styling moderne
+- **Tailwind CSS 4** — Styling moderne
 - **React Router DOM** — Navigation
-- **Lucide React** — Icônes
 - **Marked.js** — Parsing Markdown
+- **Monaco Editor** — Éditeur de code professionnel
 
 ### Runner Dart
 - **Simulation JavaScript** — Pour le MVP (extraction des print())
@@ -112,58 +110,57 @@ cours_dart_complet.md (source)
 ## 🚀 Installation et Lancement
 
 ### Prérequis
-- Node.js 18+
-- npm (inclus avec Node.js)
-- Dart SDK (optionnel, pour tester le code hors application)
+- **Node.js 18+** (obligatoire)
+- **npm** (inclus avec Node.js)
+- **Git** (pour cloner le repository)
+- **Dart SDK** (optionnel, pour tester le code hors application)
 
-### Installation Rapide
+### Installation Rapide (Linux/macOS)
 
-#### Linux/macOS
 ```bash
-# Installer les dépendances et lancer
-./setup.sh
-```
+# Cloner le repository (si ce n'est pas déjà fait)
+git clone <URL_DU_REPOSITORY> dartlab-project
+cd dartlab-project
 
-#### Windows
-```batch
-REM Installer les dépendances
-setup.bat
+# Lancer le script d'installation
+chmod +x setup_dartlab.sh
+./setup_dartlab.sh
 ```
 
 ### Installation Manuelle
 
 ```bash
+# Aller dans le dossier de l'application
 cd dartlab
+
+# Installer les dépendances
 npm install
+
+# Copier le cours dans les dossiers public/dist
+cp ../cours_dart_complet.md public/
+cp ../cours_dart_complet.md dist/
+
+# Build de production (optionnel)
+npm run build
 ```
 
 ### Lancement
 
-#### Linux/macOS
+#### Mode Développement
+
 ```bash
-# Mode développement
-./run.sh
-
-# Ou manuellement
-cd dartlab && npm run dev
-```
-
-#### Windows
-```batch
-REM Mode développement
-run.bat
-
-REM Ou manuellement
-cd dartlab && npm run dev
+cd dartlab
+npm run dev
 ```
 
 L'application sera disponible sur `http://localhost:5173`
 
-### Build Production
+#### Mode Production
 
 ```bash
+cd dartlab
 npm run build
-npm preview
+npm run preview
 ```
 
 ## 📝 Méthode Pédagogique
@@ -188,34 +185,33 @@ Pour les concepts importants, une section explique ce qui se passe réellement :
 ## ✅ Fonctionnalités Implémentées
 
 ### Dashboard ✅
-- Progression globale (% d'exercices complétés)
-- Statistiques (chapitres, exercices, quiz)
-- Barre de progression visuelle
+- Progression globale (% de progression)
+- Statistiques (chapitres complétés, exercices réussis)
 - Dernière activité
 - Liens rapides vers les sections
+- Suggestions de prochains chapitres
 
 ### Cours ✅
-- Navigation par chapitres (sidebar)
+- Navigation par chapitres (28 chapitres)
 - Rendu Markdown avec marked.js
 - Marquage automatique comme "lu"
 - Structure hiérarchique (Niveaux → Chapitres → Sections)
+- Navigation précédent/suivant
 
 ### Exercices ✅
-- Liste des exercices avec difficulté (débutant/intermédiaire/avancé)
-- Éditeur de code (textarea avec syntaxe basique)
+- Liste des exercices filtrable par chapitre
+- Éditeur de code Monaco (coloration syntaxique Dart)
 - Bouton Exécuter avec simulation
-- Tests automatiques avec feedback visuel (✓/✗)
+- Feedback visuel (succès/erreur)
 - Indices dépliables
-- Marquage comme "complété" après succès
+- Solution affichable
 - Sauvegarde dans localStorage
 
-### Quiz ✅
-- QCM avec 4 options
-- Feedback immédiat (vert/rouge)
-- Explications après validation
-- Score en temps réel
-- Écran de résultats final
-- Sauvegarde du meilleur score
+### Progression ✅
+- Suivi des chapitres complétés
+- Suivi des exercices réussis
+- Persistance via localStorage
+- Reset possible
 
 ## 🔒 Sécurité & Exécution du Code
 
@@ -224,6 +220,7 @@ Le runner Dart est **simulé** en JavaScript :
 - Extraction des appels `print()`
 - Évaluation basique des expressions arithmétiques
 - Vérification de la présence de `void main()`
+- Détection des erreurs de syntaxe basiques
 
 ### Limitations
 - Ne compile pas vraiment du Dart
@@ -233,12 +230,12 @@ Le runner Dart est **simulé** en JavaScript :
 ### Architecture future pour exécution réelle
 ```
 Navigateur
-    ↓ (HTTP POST)
-Serveur Local (Node.js/Dart)
-    ↓ (spawn process)
-Dart SDK (sandbox)
+    ↓ (HTTP POST /api/run)
+Serveur Local (Node.js ou Dart)
+    ↓ (spawn process isolé)
+Dart SDK (sandbox avec timeout)
     ↓
-Résultat JSON
+Résultat JSON (stdout/stderr)
     ↓ (HTTP Response)
 Navigateur → Affichage
 ```
@@ -251,7 +248,7 @@ La progression est sauvegardée dans `localStorage` :
 interface UserProgress {
   completedChapters: number[];     // IDs des chapitres lus
   completedExercises: string[];    // IDs des exercices réussis
-  quizScores: Record<string, number>; // Meilleurs scores aux quiz
+  currentChapter: number;          // Chapitre en cours
   lastActivity: Date;              // Dernière activité
 }
 ```
@@ -259,11 +256,11 @@ interface UserProgress {
 ## 🧪 Tests
 
 Tests implémentés :
-- Build TypeScript sans erreur
-- Navigation entre pages
-- Chargement du Markdown
-- Validation des exercices
-- Sauvegarde locale
+- ✅ Build TypeScript sans erreur
+- ✅ Navigation entre pages
+- ✅ Chargement du Markdown
+- ✅ Simulation d'exécution de code
+- ✅ Sauvegarde locale de la progression
 
 ## 📅 Roadmap
 
@@ -283,26 +280,26 @@ Tests implémentés :
 ### Phase 3 ✅ TERMINÉE
 - [x] Dashboard avec statistiques
 - [x] Page Cours avec navigation
-- [x] Page Exercices avec éditeur
-- [x] Page Quiz interactive
+- [x] Page Exercices avec éditeur Monaco
 - [x] Système de progression localStorage
 - [x] Build production fonctionnel
 
 ### Phase 4 — À venir
-- [ ] Monaco Editor (meilleur éditeur de code)
 - [ ] Runner Dart réel (backend local)
 - [ ] Labs avancés (debugging, API, fichiers)
-- [ ] Plus d'exercices (10+)
+- [ ] Plus d'exercices (50+)
 - [ ] Système d'indices progressifs
 - [ ] Export de la progression
+- [ ] Thèmes personnalisables
+- [ ] Mode sombre/clair amélioré
 
 ## 🐛 Limitations Connues
 
 1. **Runner simulé** : Le code Dart n'est pas vraiment compilé/exécuté
-2. **Éditeur basique** : textarea simple, pas de coloration syntaxique avancée
-3. **Exercices limités** : Seulement 3 exercices pour le MVP
-4. **Pas de backend** : Impossible d'exécuter du vrai code Dart sans serveur
-5. **Progression locale** : Perdue si on change de navigateur/appareil
+2. **Exercices limités** : Seulement 5 exercices pour le MVP
+3. **Pas de backend** : Impossible d'exécuter du vrai code Dart sans serveur
+4. **Progression locale** : Perdue si on change de navigateur/appareil
+5. **Pas de quiz interactifs** : Quiz uniquement dans le Markdown pour l'instant
 
 ## 🤝 Contribution
 
@@ -316,6 +313,8 @@ Ce projet est avant tout personnel mais peut être ouvert plus tard.
 
 **DartLab v1.0** — Apprendre Dart en pratiquant réellement.
 
-**Stack** : React + TypeScript + Vite + Tailwind CSS  
-**Cours** : 3259 lignes, 28 chapitres, 3 exercices, 4 quiz  
+**Stack** : React 19 + TypeScript + Vite + Tailwind CSS 4  
+**Cours** : 3259 lignes, 28 chapitres, 5 exercices  
 **Statut** : MVP fonctionnel ✅
+
+**Dernière mise à jour** : $(date +%Y-%m-%d)

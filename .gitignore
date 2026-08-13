@@ -1,8 +1,9 @@
 ```
 # Dependencies
 node_modules/
+package-lock.json
 
-# Build outputs
+# Build artifacts
 dist/
 build/
 target/
@@ -10,37 +11,92 @@ target/
 # Environment
 .env
 .env.local
-.env.*
+*.env.*
 
-# Cache directories
-__pycache__/
-.pytest_cache/
-.mypy_cache/
-.vite/
-.temp/
-
-# IDE files
+# Editors
 .vscode/
 .idea/
 *.swp
 *.swo
+
+# Logs and temp files
+*.log
 *.tmp
 
-# Logs
-*.log
-
-# OS files
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+venv/
+.venv/
+.venv.bak/
+pip-log.txt
+pip-delete-this-directory.txt
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.out
+*.pid
+*.seed
+*.session
+.hypothesis/
 .DS_Store
 Thumbs.db
 
-# Dart specific
-.dart_tool/
-.pub-cache/
-.pub/
-packages/*/lib/**/*.dart.g.*
-bin/cache/
+# Compiled and binary files
+*.class
+*.o
+*.a
+*.obj
+*.so
+*.dll
+*.exe
+*.out
+*.app
+*.jar
+*.war
+*.zip
+*.tar
+*.gz
+*.tgz
+*.bz2
+*.xz
+*.7z
+*.rar
+*.zst
+*.lz4
+*.lzh
+*.cab
+*.arj
+*.rpm
+*.deb
+*.Z
+*.lz
+*.lzo
+*.tar.gz
+*.tar.bz2
+*.tar.xz
+*.tar.zst
 
-# TypeScript/JavaScript build artifacts
-*.js.map
-*.tsbuildinfo
+# Testing
+coverage/
+htmlcov/
+.nyc_output
+.test*
+*.test.js
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
 ```
