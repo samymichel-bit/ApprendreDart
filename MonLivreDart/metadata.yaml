@@ -1,0 +1,69 @@
+# =============================================================================
+# metadata.yaml : métadonnées et variables Pandoc/LaTeX pour la génération du
+# PDF « Apprendre Dart ».
+#
+# Modifie librement les champs marqués [PLACEHOLDER] : ils ne contiennent
+# aucune donnée inventée, seulement des valeurs par défaut raisonnables.
+# =============================================================================
+
+# --- Identité de l'ouvrage ---------------------------------------------------
+title: "APPRENDRE DART"
+subtitle: "Cours complet et pratique : du premier programme aux projets réels"
+author: "HackSam"                 # [PLACEHOLDER] remplace si besoin
+date: "2026"                      # [PLACEHOLDER] année d'édition
+version: "1.0"                    # [PLACEHOLDER] version du document
+tagline: "Un manuel progressif pour apprendre Dart 3, comprendre ce qui se passe sous le capot, et écrire du code prêt pour de vrais projets."
+lang: fr-FR
+subject: "Programmation, langage Dart, informatique"
+keywords: [Dart, programmation, informatique, Flutter, développement logiciel]
+
+# --- Copyright ----------------------------------------------------------------
+copyright-year: "2026"            # [PLACEHOLDER]
+copyright-holder: "HackSam"       # [PLACEHOLDER]
+
+# --- Pandoc : sortie et structure ---------------------------------------------
+documentclass: book
+classoption:
+  - openany          # les chapitres n'ont pas besoin de commencer sur une page impaire
+toc: true
+toc-depth: 3
+top-level-division: part
+numbersections: true
+secnumdepth: 3
+lof: false
+lot: false
+has-frontmatter: true
+
+# --- Mise en page ---------------------------------------------------------------
+papersize: a4
+geometry:
+  - top=2.6cm
+  - bottom=2.8cm
+  - left=2.6cm
+  - right=2.6cm
+  - bindingoffset=0.4cm
+fontsize: 11pt
+linestretch: 1.12
+
+# --- Typographie (XeLaTeX) -------------------------------------------------------
+mainfont: "Latin Modern Roman"
+sansfont: "Latin Modern Sans"
+monofont: "DejaVu Sans Mono"
+monofontoptions: "Scale=0.88"
+
+# --- Couleurs et liens ------------------------------------------------------------
+colorlinks: true
+linkcolor: BookBlue
+citecolor: BookBlue
+urlcolor: BookBlue
+toccolor: BookInk
+
+# --- Code -------------------------------------------------------------------------
+highlight-style: tango
+
+# NOTE : le préambule (couleurs, blocs pédagogiques, styles de titres) est
+# chargé directement par template.tex via \input{preamble.tex} : pas besoin
+# de le répéter ici. La page de couverture et la page de copyright sont
+# également intégrées dans template.tex, pour bénéficier de la substitution
+# des variables ($title$, $author$, $version$...).
+

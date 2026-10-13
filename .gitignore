@@ -100,3 +100,6 @@ htmlcov/
 ehthumbs.db
 Thumbs.db
 ```
+.dart_tool/
+.DS_Store
+node_modules/

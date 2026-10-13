@@ -1,0 +1,210 @@
+% =============================================================================
+% preamble.tex : mise en forme du livre « Apprendre Dart »
+% Chargé via header-includes (metadata.yaml), donc avant \begin{document}.
+% =============================================================================
+
+% --- Packages ----------------------------------------------------------------
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{titletoc}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{needspace}
+
+% --- Palette professionnelle sobre --------------------------------------------
+\definecolor{BookBlue}{HTML}{1F3864}
+\definecolor{BookBlueLight}{HTML}{4472C4}
+\definecolor{BookInk}{HTML}{2B2B2B}
+\definecolor{BookGray}{HTML}{6E6E6E}
+\definecolor{BookGrayLight}{HTML}{E8EAF0}
+\definecolor{BookAmber}{HTML}{9A6400}
+\definecolor{BookAmberBg}{HTML}{FBF3E3}
+\definecolor{BookRed}{HTML}{8C2F2F}
+\definecolor{BookRedBg}{HTML}{FAEDEC}
+\definecolor{BookGreen}{HTML}{2E5E4E}
+\definecolor{BookGreenBg}{HTML}{EAF3EF}
+\definecolor{BookPurple}{HTML}{4B3A66}
+\definecolor{BookPurpleBg}{HTML}{F1EEF6}
+\definecolor{BookBlueBg}{HTML}{EAF0F9}
+
+\color{BookInk}
+
+% =============================================================================
+% Blocs pédagogiques (fenced divs Pandoc -> environnements tcolorbox)
+% Convertis par filters/div-environments.lua : ::: {.classe} ... :::
+%   -> \begin{classe} ... \end{classe}
+% =============================================================================
+
+\newtcolorbox{souslecapot}{
+  enhanced, breakable, arc=0pt, outer arc=0pt,
+  colback=BookBlueBg, colframe=BookBlue,
+  boxrule=0pt, leftrule=2.6pt,
+  left=10pt, right=10pt, top=7pt, bottom=7pt,
+  before skip=11pt, after skip=11pt,
+  fonttitle=\sffamily\bfseries\small,
+  coltitle=BookBlue,
+  title={\textsc{Sous le capot}},
+  attach title to upper={\quad},
+  titlerule=0pt,
+}
+
+\newtcolorbox{erreur}{
+  enhanced, breakable, arc=0pt, outer arc=0pt,
+  colback=BookAmberBg, colframe=BookAmber,
+  boxrule=0pt, leftrule=2.6pt,
+  left=10pt, right=10pt, top=7pt, bottom=7pt,
+  before skip=11pt, after skip=11pt,
+  fonttitle=\sffamily\bfseries\small,
+  coltitle=BookAmber,
+  title={\textsc{Erreur fréquente}},
+  attach title to upper={\quad},
+  titlerule=0pt,
+}
+
+\newtcolorbox{attention}{
+  enhanced, breakable, arc=0pt, outer arc=0pt,
+  colback=BookRedBg, colframe=BookRed,
+  boxrule=0pt, leftrule=2.6pt,
+  left=10pt, right=10pt, top=7pt, bottom=7pt,
+  before skip=11pt, after skip=11pt,
+  fonttitle=\sffamily\bfseries\small,
+  coltitle=BookRed,
+  title={\textsc{Mauvaise pratique}},
+  attach title to upper={\quad},
+  titlerule=0pt,
+}
+
+\newtcolorbox{important}{
+  enhanced, breakable, arc=0pt, outer arc=0pt,
+  colback=BookGrayLight, colframe=BookBlue,
+  boxrule=0pt, leftrule=2.6pt,
+  left=10pt, right=10pt, top=7pt, bottom=7pt,
+  before skip=11pt, after skip=11pt,
+  fonttitle=\sffamily\bfseries\small,
+  coltitle=BookBlue,
+  title={\textsc{Important}},
+  attach title to upper={\quad},
+  titlerule=0pt,
+}
+
+\newtcolorbox{resume}{
+  enhanced, breakable, arc=0pt, outer arc=0pt,
+  colback=BookGreenBg, colframe=BookGreen,
+  boxrule=0pt, leftrule=2.6pt,
+  left=10pt, right=10pt, top=7pt, bottom=7pt,
+  before skip=11pt, after skip=11pt,
+  fonttitle=\sffamily\bfseries\small,
+  coltitle=BookGreen,
+  title={\textsc{À retenir}},
+  attach title to upper={\quad},
+  titlerule=0pt,
+}
+
+\newtcolorbox{projet}{
+  enhanced, breakable, arc=0pt, outer arc=0pt,
+  colback=BookPurpleBg, colframe=BookPurple,
+  boxrule=0pt, leftrule=2.6pt,
+  left=10pt, right=10pt, top=7pt, bottom=7pt,
+  before skip=13pt, after skip=13pt,
+  fonttitle=\sffamily\bfseries\small,
+  coltitle=BookPurple,
+  title={\textsc{Projet}},
+  attach title to upper={\quad},
+  titlerule=0pt,
+}
+
+% =============================================================================
+% Titres : Partie / Chapitre / Section / Sous-section
+% =============================================================================
+
+\titleformat{\part}[display]
+  {\sffamily\centering}
+  {\color{BookGray}\Large\textsc{Partie \thepart}}
+  {8pt}
+  {\color{BookBlue}\Huge\bfseries}
+\titlespacing*{\part}{0pt}{0pt}{40pt}
+
+\titleformat{\chapter}[display]
+  {\sffamily}
+  {\color{BookGray}\large\textsc{Chapitre \thechapter}}
+  {4pt}
+  {\color{BookBlue}\huge\bfseries}
+\titlespacing*{\chapter}{0pt}{10pt}{28pt}
+
+\titleformat{\section}
+  {\sffamily\bfseries\Large\color{BookBlue}}
+  {\thesection}
+  {8pt}
+  {}
+\titlespacing*{\section}{0pt}{22pt}{10pt}
+
+\titleformat{\subsection}
+  {\sffamily\bfseries\large\color{BookInk}}
+  {\thesubsection}
+  {7pt}
+  {}
+\titlespacing*{\subsection}{0pt}{16pt}{7pt}
+
+\titleformat{\subsubsection}
+  {\sffamily\bfseries\normalsize\color{BookInk}}
+  {}
+  {0pt}
+  {}
+\titlespacing*{\subsubsection}{0pt}{13pt}{5pt}
+
+% --- Sommaire : polices sans-serif, chapitres en gras -------------------------
+\titlecontents{part}[0em]
+  {\vspace{6pt}\sffamily\bfseries\color{BookBlue}}
+  {\thecontentslabel\ }{}{}
+\titlecontents{chapter}[1.4em]
+  {\sffamily\bfseries}
+  {\thecontentslabel\ \ }{}{\ \dotfill\ \thecontentspage}
+\titlecontents{section}[3.2em]
+  {\sffamily\small}
+  {\thecontentslabel\ \ }{}{\ \dotfill\ \thecontentspage}
+
+% =============================================================================
+% En-têtes et pieds de page
+% =============================================================================
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancyhead[LE]{\sffamily\small\color{BookGray}\leftmark}
+\fancyhead[RO]{\sffamily\small\color{BookGray}\rightmark}
+\fancyfoot[C]{\sffamily\small\color{BookGray}\thepage}
+
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[C]{\sffamily\small\color{BookGray}\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+\renewcommand{\chaptermark}[1]{\markboth{\textsc{#1}}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\ \ #1}}
+
+% =============================================================================
+% Code : mise en valeur des blocs "Shaded" produits par Pandoc
+% =============================================================================
+\definecolor{shadecolor}{HTML}{F5F6F8}
+\renewenvironment{Shaded}{%
+  \begin{tcolorbox}[
+    enhanced, breakable, arc=0pt, outer arc=0pt,
+    colback=shadecolor, colframe=BookGray,
+    boxrule=0pt, leftrule=2pt,
+    left=8pt, right=8pt, top=5pt, bottom=5pt,
+    before skip=10pt, after skip=10pt,
+  ]
+}{%
+  \end{tcolorbox}
+}
+
+% Empêche les identifiants de code trop longs de déborder dans la marge
+\emergencystretch=2em
+\sloppy
+
+% Numérotation : parties en chiffres romains
+\renewcommand{\thepart}{\Roman{part}}
+
