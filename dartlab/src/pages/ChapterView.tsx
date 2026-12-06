@@ -42,7 +42,7 @@ export function ChapterView() {
   const id = chapterId ? parseInt(chapterId) : 1;
 
   useEffect(() => {
-    fetch('/cours_dart_complet.md')
+    fetch(`${import.meta.env.BASE_URL}cours_dart_complet.md`)
       .then(res => res.text())
       .then(text => {
         // Extract chapter content

@@ -1,9 +1,12 @@
 # Apprendre Dart (DartLab) : Cours complet et plateforme interactive en francais
 
 [![CI : ApprendreDart](https://github.com/samymichel-bit/ApprendreDart/actions/workflows/ci.yml/badge.svg)](https://github.com/samymichel-bit/ApprendreDart/actions/workflows/ci.yml)
+[![Deployer DartLab sur GitHub Pages](https://github.com/samymichel-bit/ApprendreDart/actions/workflows/pages.yml/badge.svg)](https://github.com/samymichel-bit/ApprendreDart/actions/workflows/pages.yml)
 ![Stack : Dart 3 + React + TypeScript](https://img.shields.io/badge/Stack-Dart%203%20%7C%20React%20%7C%20TS-0F5132)
 ![Langue : Francais](https://img.shields.io/badge/Langue-Francais-C98A1A)
 ![Licence : MIT](https://img.shields.io/badge/Licence-MIT-475569)
+
+- **Plateforme en ligne (GitHub Pages)** : [samymichel-bit.github.io/ApprendreDart/](https://samymichel-bit.github.io/ApprendreDart/)
 
 Ressource pedagogique francophone pour apprendre **Dart 3** de zero jusqu'aux concepts avances (programmation orientee objet, null safety, generiques, records, patterns, `Future`, `Stream` et tests), reunissant :
 

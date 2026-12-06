@@ -1,6 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { HashRouter, Routes, Route } from 'react-router-dom'
 import './index.css'
 import { Dashboard } from './pages/Dashboard'
 import { CourseList } from './pages/CourseList'
@@ -9,13 +9,13 @@ import { ExercisesPage } from './pages/ExercisesPage'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <BrowserRouter>
+    <HashRouter>
       <Routes>
         <Route path="/" element={<Dashboard />} />
         <Route path="/course" element={<CourseList />} />
         <Route path="/course/:chapterId" element={<ChapterView />} />
         <Route path="/exercises" element={<ExercisesPage />} />
       </Routes>
-    </BrowserRouter>
+    </HashRouter>
   </StrictMode>,
 )

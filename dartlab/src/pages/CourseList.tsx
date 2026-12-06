@@ -44,7 +44,7 @@ export function CourseList() {
   const [_courseContent, setCourseContent] = useState<string>('');
   
   useEffect(() => {
-    fetch('/cours_dart_complet.md')
+    fetch(`${import.meta.env.BASE_URL}cours_dart_complet.md`)
       .then(res => res.text())
       .then(text => setCourseContent(text))
       .catch(err => console.error('Failed to load course:', err));
