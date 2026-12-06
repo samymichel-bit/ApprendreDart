@@ -5,12 +5,12 @@
 # Convertit cours_dart_complet.md en un document Word (.docx) stylé :
 # page de couverture, page de mentions légales, sommaire natif Word, titres
 # colorés, 6 blocs pédagogiques (encadrés), code mis en valeur, tableaux
-# avec en-tête teinté — le tout modifiable directement dans Word.
+# avec en-tête teinté : le tout modifiable directement dans Word.
 #
 # C'est la suite logique de l'ancien generer_pdf.sh : au lieu de produire
 # un PDF figé (LaTeX/XeLaTeX, pénible à corriger à la main), ce script
 # produit un .docx que tu peux ouvrir, relire, corriger et mettre en forme
-# librement dans Word — puis exporter toi-même proprement en PDF
+# librement dans Word : puis exporter toi-même proprement en PDF
 # (Word : Fichier > Exporter > Créer un PDF, ou LibreOffice : Fichier >
 # Exporter au format PDF) une fois le contenu validé.
 #
@@ -24,7 +24,7 @@
 # STYLES PERSISTANTS
 #   reference.docx est le gabarit de styles Word (couleurs, polices,
 #   encadrés). Il n'est généré qu'UNE SEULE FOIS : tu peux ensuite l'ouvrir
-#   dans Word et modifier ses styles (Accueil > volet Styles) — tes
+#   dans Word et modifier ses styles (Accueil > volet Styles) : tes
 #   changements seront réutilisés à chaque régénération du document, tant
 #   que tu ne relances pas avec --reset-style.
 #
@@ -85,7 +85,7 @@ ok "$MD_FILE trouvé ($(wc -l < "$MD_FILE") lignes)."
 
 # =============================================================================
 # 1. Détection du système et installation des dépendances
-#    (uniquement pandoc + python3 + zip/unzip — plus besoin de LaTeX/XeLaTeX)
+#    (uniquement pandoc + python3 + zip/unzip : plus besoin de LaTeX/XeLaTeX)
 # =============================================================================
 step "Détection du système d'exploitation"
 
@@ -214,7 +214,7 @@ cat > "$REF_BUILDER" << 'PANDOC_ASSET_EOF'
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-build_reference.py — construit reference.docx (gabarit de styles Word)
+build_reference.py - construit reference.docx (gabarit de styles Word)
 à partir du reference.docx par défaut de Pandoc, en y injectant la charte
 graphique du livre (couleurs, titres, blocs pédagogiques, code, tableaux).
 
@@ -449,7 +449,7 @@ PANDOC_ASSET_EOF
 ok "filtre Lua et générateur de styles écrits."
 
 # =============================================================================
-# 3. Gabarit de styles Word (reference.docx) — généré UNE SEULE FOIS
+# 3. Gabarit de styles Word (reference.docx) : généré UNE SEULE FOIS
 # =============================================================================
 if [ "$RESET_STYLE" = "1" ] && [ -f "$REF_DOCX" ]; then
   step "Réinitialisation du gabarit de styles (--reset-style)"
@@ -471,7 +471,7 @@ fi
 # =============================================================================
 step "Assemblage du document"
 
-DATE_LIGNE="${ANNEE} — Version ${VERSION}"
+DATE_LIGNE="${ANNEE} - Version ${VERSION}"
 
 cat > "$BUILD_FILE" << EOF
 ---

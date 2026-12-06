@@ -1,0 +1,33 @@
+name: "CI : ApprendreDart (DartLab)"
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  build-dartlab:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: dartlab
+    steps:
+      - name: "Recuperation du depot"
+        uses: actions/checkout@v4
+
+      - name: "Configuration Node.js 22"
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: "dartlab/package-lock.json"
+
+      - name: "Installation et build TypeScript + Vite"
+        run: |
+          npm ci
+          npm run build
+
+      - name: "Verification typographique (zero tiret cadratin)"
+        working-directory: .
+        run: |
+          ! grep -rn $'\xe2\x80\x94\|\xe2\x80\x93' --exclude-dir=.git --exclude-dir=node_modules --exclude-dir=dist --exclude='package-lock.json' --exclude='*.pdf' --exclude='*.docx' .

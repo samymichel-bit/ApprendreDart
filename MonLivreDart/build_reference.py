@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-build_reference.py — construit reference.docx (gabarit de styles Word)
+build_reference.py - construit reference.docx (gabarit de styles Word)
 à partir du reference.docx par défaut de Pandoc, en y injectant la charte
 graphique du livre (couleurs, titres, blocs pédagogiques, code, tableaux).
 

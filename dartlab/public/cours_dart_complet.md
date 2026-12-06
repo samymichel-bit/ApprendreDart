@@ -8,58 +8,58 @@
 
 ## TABLE DES MATIÈRES
 
-### NIVEAU 0 — Environnement et fonctionnement
+### NIVEAU 0 : Environnement et fonctionnement
 1. [Introduction à Dart](#chapitre-1---introduction-à-dart)
 2. [Installation et configuration](#chapitre-2---installation-et-configuration)
 3. [Premier programme](#chapitre-3---premier-programme)
 
-### NIVEAU 1 — Fondamentaux
+### NIVEAU 1 : Fondamentaux
 4. [Variables et types](#chapitre-4---variables-et-types)
 5. [Opérateurs](#chapitre-5---opérateurs)
 6. [Conditions](#chapitre-6---conditions)
 7. [Boucles](#chapitre-7---boucles)
 
-### NIVEAU 2 — Programmation structurée
+### NIVEAU 2 : Programmation structurée
 8. [Fonctions](#chapitre-8---fonctions)
 9. [Collections](#chapitre-9---collections)
 10. [Strings](#chapitre-10---strings)
 11. [Null Safety](#chapitre-11---null-safety)
 
-### NIVEAU 3 — Programmation orientée objet
+### NIVEAU 3 : Programmation orientée objet
 12. [Classes et objets](#chapitre-12---classes-et-objets)
 13. [Héritage et polymorphisme](#chapitre-13---héritage-et-polymorphisme)
 14. [Interfaces et mixins](#chapitre-14---interfaces-et-mixins)
 
-### NIVEAU 4 — Fonctionnalités modernes de Dart
+### NIVEAU 4 : Fonctionnalités modernes de Dart
 15. [Generics](#chapitre-15---generics)
 16. [Extensions](#chapitre-16---extensions)
 17. [Enums, Records et Patterns](#chapitre-17---enums-records-et-patterns)
 
-### NIVEAU 5 — Programmation asynchrone
+### NIVEAU 5 : Programmation asynchrone
 18. [Future et async/await](#chapitre-18---future-et-asyncawait)
 19. [Stream](#chapitre-19---stream)
 
-### NIVEAU 6 — Gestion des erreurs
+### NIVEAU 6 : Gestion des erreurs
 20. [Exceptions et gestion d'erreurs](#chapitre-20---exceptions-et-gestion-derreurs)
 
-### NIVEAU 7 — Fichiers et système
+### NIVEAU 7 : Fichiers et système
 21. [Fichiers et système de fichiers](#chapitre-21---fichiers-et-système-de-fichiers)
 22. [JSON et sérialisation](#chapitre-22---json-et-sérialisation)
 
-### NIVEAU 8 — Packages et dépendances
+### NIVEAU 8 : Packages et dépendances
 23. [Packages et pub](#chapitre-23---packages-et-pub)
 
-### NIVEAU 9 — Tests
+### NIVEAU 9 : Tests
 24. [Tests unitaires](#chapitre-24---tests-unitaires)
 
-### NIVEAU 10 — Architecture et bonnes pratiques
+### NIVEAU 10 : Architecture et bonnes pratiques
 25. [Bonnes pratiques et architecture](#chapitre-25---bonnes-pratiques-et-architecture)
 26. [Debugging](#chapitre-26---debugging)
 
-### NIVEAU 11 — Algorithmes et structures de données
+### NIVEAU 11 : Algorithmes et structures de données
 27. [Algorithmes et structures de données](#chapitre-27---algorithmes-et-structures-de-données)
 
-### NIVEAU 12 — Projets pratiques
+### NIVEAU 12 : Projets pratiques
 28. [Projets pratiques](#chapitre-28---projets-pratiques)
 
 ---
@@ -74,7 +74,7 @@
 ---
 
 
-# CHAPITRE 1 — INTRODUCTION À DART
+# CHAPITRE 1 : INTRODUCTION À DART
 
 ## 1.1 Qu'est-ce que Dart ?
 
@@ -182,7 +182,7 @@ Code source → Compilateur AOT → Exécutable natif → Distribution
 
 ## EXERCICES DU CHAPITRE 1
 
-### Exercice 1.1 — Compréhension
+### Exercice 1.1 : Compréhension
 
 **Question** : Quelle est la différence principale entre JIT et AOT ?
 
@@ -194,7 +194,7 @@ Code source → Compilateur AOT → Exécutable natif → Distribution
 - AOT (Ahead-Of-Time) compile avant l'exécution, idéal pour la production
 </details>
 
-### Exercice 1.2 — Réflexion
+### Exercice 1.2 : Réflexion
 
 **Question** : Pourquoi Dart utilise-t-il les deux modes de compilation ?
 
@@ -237,7 +237,7 @@ Le JIT permet un développement rapide avec hot reload, tandis que l'AOT produit
 ---
 
 
-# CHAPITRE 2 — INSTALLATION ET CONFIGURATION
+# CHAPITRE 2 : INSTALLATION ET CONFIGURATION
 
 ## 2.1 Installer le Dart SDK
 
@@ -413,7 +413,7 @@ dart pub add http
 
 ### Extensions recommandées
 
-1. **Dart** (par Dart Code) — Obligatoire
+1. **Dart** (par Dart Code) - Obligatoire
 2. **Flutter** (optionnel si tu fais du Flutter)
 
 ### Configuration utile
@@ -431,7 +431,7 @@ Dans `settings.json` :
 
 ## EXERCICES DU CHAPITRE 2
 
-### Exercice 2.1 — Installation
+### Exercice 2.1 : Installation
 
 **Objectif** : Installer Dart et vérifier qu'il fonctionne.
 
@@ -441,7 +441,7 @@ Dans `settings.json` :
 3. Tape `dart --version`
 4. Prends une capture d'écran du résultat
 
-### Exercice 2.2 — Premier projet
+### Exercice 2.2 : Premier projet
 
 **Objectif** : Créer et exécuter un projet.
 
@@ -463,7 +463,7 @@ Hello world!
 ```
 </details>
 
-### Exercice 2.3 — Analyse de code
+### Exercice 2.3 : Analyse de code
 
 **Objectif** : Comprendre l'analyseur statique.
 
@@ -524,7 +524,7 @@ L'analyseur détecte que `x` n'est pas défini (undefined name).
 ---
 
 
-# CHAPITRE 3 — PREMIER PROGRAMME
+# CHAPITRE 3 : PREMIER PROGRAMME
 
 ## 3.1 Structure d'un programme Dart
 
@@ -610,7 +610,7 @@ void maFonction() {}
 
 ## EXERCICES DU CHAPITRE 3
 
-### Exercice 3.1 — Hello World
+### Exercice 3.1 : Hello World
 
 **Objectif** : Créer et exécuter ton premier programme.
 
@@ -619,7 +619,7 @@ void maFonction() {}
 2. Écris un programme qui affiche "Hello, [ton prénom] !"
 3. Exécute-le
 
-### Exercice 3.2 — Multiplier les prints
+### Exercice 3.2 : Multiplier les prints
 
 **Objectif** : Comprendre l'exécution séquentielle.
 
@@ -642,7 +642,7 @@ void main() {
 ```
 </details>
 
-### Exercice 3.3 — Art ASCII
+### Exercice 3.3 : Art ASCII
 
 **Objectif** : S'amuser avec print.
 
@@ -656,7 +656,7 @@ void main() {
 
 ---
 
-# CHAPITRE 4 — VARIABLES ET TYPES
+# CHAPITRE 4 : VARIABLES ET TYPES
 
 ## 4.1 Le problème que les variables résolvent
 
@@ -703,7 +703,7 @@ bool estActif = true;
 
 ## 4.3 Les types fondamentaux
 
-### `int` — Nombres entiers
+### `int` : Nombres entiers
 
 ```dart
 int age = 25;
@@ -711,7 +711,7 @@ int negatif = -10;
 int zero = 0;
 ```
 
-### `double` — Nombres décimaux
+### `double` : Nombres décimaux
 
 ```dart
 double prix = 19.99;
@@ -719,7 +719,7 @@ double pi = 3.14159;
 double scientifique = 1.5e3; // 1500.0
 ```
 
-### `num` — Nombre (int OU double)
+### `num` : Nombre (int OU double)
 
 ```dart
 num a = 10;      // int
@@ -727,7 +727,7 @@ num b = 3.14;    // double
 num c = a + b;   // double
 ```
 
-### `String` — Chaîne de caractères
+### `String` : Chaîne de caractères
 
 ```dart
 String prenom = 'Alice';
@@ -738,14 +738,14 @@ Ligne 2
 ''';
 ```
 
-### `bool` — Booléen
+### `bool` : Booléen
 
 ```dart
 bool estVrai = true;
 bool estFaux = false;
 ```
 
-### `dynamic` — Type dynamique
+### `dynamic` : Type dynamique
 
 ```dart
 dynamic variable = 10;
@@ -758,14 +758,14 @@ variable = 'maintenant une string';  // OK mais déconseillé
 
 ## 4.4 `final` et `const`
 
-### `final` — Constante runtime
+### `final` : Constante runtime
 
 ```dart
 final now = DateTime.now();  // Valeur fixée à l'exécution
 // now = DateTime.now();     // ERREUR : ne peut pas être réassigné
 ```
 
-### `const` — Constante compile-time
+### `const` : Constante compile-time
 
 ```dart
 const pi = 3.14159;  // Valeur connue à la compilation
@@ -894,7 +894,7 @@ String nom = 'Alice';
 
 ## EXERCICES DU CHAPITRE 4
 
-### Exercice 4.1 — Déclarations
+### Exercice 4.1 : Déclarations
 
 **Objectif** : Pratiquer les déclarations.
 
@@ -904,7 +904,7 @@ String nom = 'Alice';
 3. Une variable `nom` valant "Bob"
 4. Une variable `estEtudiant` valant false
 
-### Exercice 4.2 — Calculs
+### Exercice 4.2 : Calculs
 
 **Objectif** : Utiliser des variables numériques.
 
@@ -923,7 +923,7 @@ void main() {
 ```
 </details>
 
-### Exercice 4.3 — Conversions
+### Exercice 4.3 : Conversions
 
 **Objectif** : Maîtriser les conversions.
 
@@ -933,7 +933,7 @@ void main() {
 3. Convertis le résultat en String
 4. Affiche le résultat
 
-### Exercice 4.4 — Null Safety
+### Exercice 4.4 : Null Safety
 
 **Objectif** : Comprendre nullable.
 
@@ -949,7 +949,7 @@ print(valeur ?? 0);
 Affiche `0` car `valeur` est null, donc `??` utilise la valeur par défaut.
 </details>
 
-### Exercice 4.5 — Erreurs fréquentes
+### Exercice 4.5 : Erreurs fréquentes
 
 **Question** : Pourquoi ce code ne compile pas ?
 ```dart
@@ -1004,7 +1004,7 @@ int x = texte?.length ?? 0;
 ---
 
 
-# CHAPITRE 5 — OPÉRATEURS
+# CHAPITRE 5 : OPÉRATEURS
 
 ## 5.1 Opérateurs arithmétiques
 
@@ -1121,7 +1121,7 @@ if (age >= 18) {
 
 ## 5.7 Opérateurs null-safe
 
-### `??` — Valeur par défaut
+### `??` : Valeur par défaut
 
 ```dart
 int? valeur;
@@ -1131,7 +1131,7 @@ int? autre = 5;
 int resultat2 = autre ?? 0;  // 5 car autre n'est pas null
 ```
 
-### `??=` — Affectation si null
+### `??=` : Affectation si null
 
 ```dart
 int? compteur;
@@ -1141,7 +1141,7 @@ compteur ??= 20;  // Rien ne change (compteur n'est plus null)
 print(compteur);  // 10
 ```
 
-### `?.` — Accès conditionnel
+### `?.` : Accès conditionnel
 
 ```dart
 String? texte;
@@ -1151,7 +1151,7 @@ texte = 'Hello';
 longueur = texte?.length;  // 5
 ```
 
-### `!` — Assertion non-null
+### `!` : Assertion non-null
 
 ```dart
 String? texte = 'Hello';
@@ -1197,7 +1197,7 @@ print(buffer.toString());  // Hello World
 
 ## EXERCICES DU CHAPITRE 5
 
-### Exercice 5.1 — Calculs
+### Exercice 5.1 : Calculs
 
 **Objectif** : Utiliser les opérateurs arithmétiques.
 
@@ -1213,7 +1213,7 @@ void main() {
 ```
 </details>
 
-### Exercice 5.2 — Comparaisons
+### Exercice 5.2 : Comparaisons
 
 **Objectif** : Comprendre les comparaisons.
 
@@ -1228,7 +1228,7 @@ void main() {
 `false` car `8 > 8` est faux.
 </details>
 
-### Exercice 5.3 — Null-safe
+### Exercice 5.3 : Null-safe
 
 **Objectif** : Maîtriser `??`.
 
@@ -1247,7 +1247,7 @@ Affiche `10` car `x` est null.
 
 ---
 
-# CHAPITRE 6 — CONDITIONS
+# CHAPITRE 6 : CONDITIONS
 
 ## 6.1 if / else
 
@@ -1339,7 +1339,7 @@ String categorie = prix > 100 ? 'Cher' : 'Abordable';
 
 ## EXERCICES DU CHAPITRE 6
 
-### Exercice 6.1 — Pair ou impair
+### Exercice 6.1 : Pair ou impair
 
 **Objectif** : Utiliser if/else.
 
@@ -1360,7 +1360,7 @@ void main() {
 ```
 </details>
 
-### Exercice 6.2 — Maximum
+### Exercice 6.2 : Maximum
 
 **Objectif** : Utiliser le ternaire.
 
@@ -1377,7 +1377,7 @@ int max = a > b ? a : b;
 
 ---
 
-# CHAPITRE 7 — BOUCLES
+# CHAPITRE 7 : BOUCLES
 
 ## 7.1 for classique
 
@@ -1438,7 +1438,7 @@ do {
 
 ## 7.5 break et continue
 
-### break — Sortir de la boucle
+### break : Sortir de la boucle
 
 ```dart
 for (int i = 0; i < 10; i++) {
@@ -1449,7 +1449,7 @@ for (int i = 0; i < 10; i++) {
 }
 ```
 
-### continue — Passer à l'itération suivante
+### continue : Passer à l'itération suivante
 
 ```dart
 for (int i = 0; i < 5; i++) {
@@ -1476,7 +1476,7 @@ for (int i = 1; i <= 3; i++) {
 
 ## EXERCICES DU CHAPITRE 7
 
-### Exercice 7.1 — Somme
+### Exercice 7.1 : Somme
 
 **Objectif** : Utiliser une boucle for.
 
@@ -1496,7 +1496,7 @@ void main() {
 ```
 </details>
 
-### Exercice 7.2 — Table de multiplication
+### Exercice 7.2 : Table de multiplication
 
 **Objectif** : Boucles imbriquées.
 
@@ -1514,7 +1514,7 @@ for (int i = 1; i <= 5; i++) {
 ```
 </details>
 
-### Exercice 7.3 — FizzBuzz
+### Exercice 7.3 : FizzBuzz
 
 **Objectif** : Combiner conditions et boucles.
 
@@ -1572,7 +1572,7 @@ for (int i = 0; i < 10; i += 2) { ... }
 
 ---
 
-# CHAPITRE 8 — FONCTIONS
+# CHAPITRE 8 : FONCTIONS
 
 ## 8.1 Pourquoi utiliser des fonctions ?
 
@@ -1807,7 +1807,7 @@ void main() {
 
 ## EXERCICES DU CHAPITRE 8
 
-### Exercice 8.1 — Fonction simple
+### Exercice 8.1 : Fonction simple
 
 **Objectif** : Créer une fonction basique.
 
@@ -1825,7 +1825,7 @@ void main() {
 ```
 </details>
 
-### Exercice 8.2 — Paramètres nommés
+### Exercice 8.2 : Paramètres nommés
 
 **Objectif** : Utiliser des paramètres nommés avec valeurs par défaut.
 
@@ -1847,7 +1847,7 @@ void main() {
 ```
 </details>
 
-### Exercice 8.3 — Fonction d'ordre supérieur
+### Exercice 8.3 : Fonction d'ordre supérieur
 
 **Objectif** : Comprendre les fonctions comme paramètres.
 
@@ -1870,7 +1870,7 @@ void main() {
 ```
 </details>
 
-### Exercice 8.4 — Closure
+### Exercice 8.4 : Closure
 
 **Objectif** : Manipuler les closures.
 
@@ -1924,7 +1924,7 @@ Le paramètre doit obligatoirement être fourni lors de l'appel.
 
 ---
 
-# CHAPITRE 9 — COLLECTIONS
+# CHAPITRE 9 : COLLECTIONS
 
 ## 9.1 Les List
 
@@ -2074,7 +2074,7 @@ void main() {
 En Dart, `List` est une interface. L'implémentation réelle dépend de comment tu crées la liste :
 
 - **Liste fixe** : `List.filled()` ou littéral avec `const`
-- **Liste dynamique** : `[]` ou `List()` — peut changer de taille
+- **Liste dynamique** : `[]` ou `List()` - peut changer de taille
 
 Sous le capot, Dart utilise un tableau dynamique qui peut se redimensionner automatiquement. Quand la capacité est atteinte, Dart alloue un nouveau tableau plus grand et copie les éléments.
 
@@ -2082,7 +2082,7 @@ Sous le capot, Dart utilise un tableau dynamique qui peut se redimensionner auto
 
 ## EXERCICES DU CHAPITRE 9
 
-### Exercice 9.1 — Manipulation de List
+### Exercice 9.1 : Manipulation de List
 
 **Objectif** : Utiliser les méthodes de List.
 
@@ -2108,7 +2108,7 @@ void main() {
 ```
 </details>
 
-### Exercice 9.2 — Compter les occurrences
+### Exercice 9.2 : Compter les occurrences
 
 **Objectif** : Utiliser une Map pour compter.
 
@@ -2131,7 +2131,7 @@ void main() {
 ```
 </details>
 
-### Exercice 9.3 — Doublons
+### Exercice 9.3 : Doublons
 
 **Objectif** : Utiliser un Set.
 
@@ -2177,7 +2177,7 @@ Un Iterable (qu'il faut souvent convertir avec `.toList()`).
 
 ---
 
-# CHAPITRE 10 — STRINGS
+# CHAPITRE 10 : STRINGS
 
 ## 10.1 Création de strings
 
@@ -2262,7 +2262,7 @@ void main() {
 
 ## EXERCICES DU CHAPITRE 10
 
-### Exercice 10.1 — Palindrome
+### Exercice 10.1 : Palindrome
 
 **Objectif** : Manipuler les strings.
 
@@ -2286,7 +2286,7 @@ void main() {
 
 ---
 
-# CHAPITRE 11 — NULL SAFETY
+# CHAPITRE 11 : NULL SAFETY
 
 ## 11.1 Le problème du null
 
@@ -2344,7 +2344,7 @@ void main() {
 
 ## EXERCICES DU CHAPITRE 11
 
-### Exercice 11.1 — Conversion safe
+### Exercice 11.1 : Conversion safe
 
 **Objectif** : Utiliser int.tryParse.
 
@@ -2367,7 +2367,7 @@ void main() {
 
 ---
 
-# CHAPITRE 12 — CLASSES ET OBJETS
+# CHAPITRE 12 : CLASSES ET OBJETS
 
 ## 12.1 Pourquoi la POO ?
 
@@ -2499,7 +2499,7 @@ void main() {
 
 ## EXERCICES DU CHAPITRE 12
 
-### Exercice 12.1 — Classe simple
+### Exercice 12.1 : Classe simple
 
 **Objectif** : Créer une classe avec constructeur et méthode.
 
@@ -2528,7 +2528,7 @@ void main() {
 ```
 </details>
 
-### Exercice 12.2 — Getters calculés
+### Exercice 12.2 : Getters calculés
 
 **Objectif** : Créer un getter calculé.
 
@@ -2576,7 +2576,7 @@ void main() {
 
 ---
 
-# CHAPITRE 13 — HÉRITAGE ET POLYMORPHISME
+# CHAPITRE 13 : HÉRITAGE ET POLYMORPHISME
 
 ## 13.1 Héritage de base
 
@@ -2644,7 +2644,7 @@ class Carre extends Forme {
 
 ---
 
-# CHAPITRE 14 — INTERFACES ET MIXINS
+# CHAPITRE 14 : INTERFACES ET MIXINS
 
 ## 14.1 Interfaces (implements)
 
@@ -2688,7 +2688,7 @@ void main() {
 
 ---
 
-# CHAPITRE 15 — GENERICS
+# CHAPITRE 15 : GENERICS
 
 ## 15.1 Pourquoi les generics ?
 
@@ -2736,7 +2736,7 @@ class NombreCollection<T extends num> {
 
 ---
 
-# CHAPITRE 16 — EXTENSIONS
+# CHAPITRE 16 : EXTENSIONS
 
 ## 16.1 Étendre des classes existantes
 
@@ -2760,7 +2760,7 @@ void main() {
 
 ---
 
-# CHAPITRE 17 — ENUMS, RECORDS ET PATTERNS
+# CHAPITRE 17 : ENUMS, RECORDS ET PATTERNS
 
 ## 17.1 Enums modernes
 
@@ -2818,7 +2818,7 @@ void main() {
 
 ---
 
-# CHAPITRE 18 — FUTURE ET ASYNC/AWAIT
+# CHAPITRE 18 : FUTURE ET ASYNC/AWAIT
 
 ## 18.1 Qu'est-ce qu'un Future ?
 
@@ -2874,7 +2874,7 @@ void main() async {
 
 ## EXERCICES DU CHAPITRE 18
 
-### Exercice 18.1 — Future simple
+### Exercice 18.1 : Future simple
 
 **Objectif** : Créer et attendre un Future.
 
@@ -2898,7 +2898,7 @@ void main() async {
 
 ---
 
-# CHAPITRE 19 — STREAM
+# CHAPITRE 19 : STREAM
 
 ## 19.1 Qu'est-ce qu'un Stream ?
 
@@ -2941,7 +2941,7 @@ void main() {
 
 ---
 
-# CHAPITRE 20 — EXCEPTIONS ET GESTION D'ERREURS
+# CHAPITRE 20 : EXCEPTIONS ET GESTION D'ERREURS
 
 ## 20.1 Lancer une exception
 
@@ -2982,7 +2982,7 @@ try {
 
 ---
 
-# CHAPITRE 21 — FICHIERS ET SYSTÈME DE FICHIERS
+# CHAPITRE 21 : FICHIERS ET SYSTÈME DE FICHIERS
 
 ## 21.1 Lire un fichier
 
@@ -3021,7 +3021,7 @@ void main() async {
 
 ---
 
-# CHAPITRE 22 — JSON ET SÉRIALISATION
+# CHAPITRE 22 : JSON ET SÉRIALISATION
 
 ## 22.1 Parser du JSON
 
@@ -3067,7 +3067,7 @@ class Utilisateur {
 
 ---
 
-# CHAPITRE 23 — PACKAGES ET PUB
+# CHAPITRE 23 : PACKAGES ET PUB
 
 ## 23.1 Ajouter une dépendance
 
@@ -3097,7 +3097,7 @@ void main() async {
 
 ---
 
-# CHAPITRE 24 — TESTS UNITAIRES
+# CHAPITRE 24 : TESTS UNITAIRES
 
 ## 24.1 Écrire un test
 
@@ -3125,7 +3125,7 @@ dart test
 
 ---
 
-# CHAPITRE 25 — BONNES PRATIQUES ET ARCHITECTURE
+# CHAPITRE 25 : BONNES PRATIQUES ET ARCHITECTURE
 
 ## 25.1 Conventions de nommage
 
@@ -3148,7 +3148,7 @@ dart test
 
 ---
 
-# CHAPITRE 26 — DEBUGGING
+# CHAPITRE 26 : DEBUGGING
 
 ## 26.1 Utiliser print (simple mais efficace)
 
@@ -3174,7 +3174,7 @@ void verifierAge(int age) {
 
 ---
 
-# CHAPITRE 27 — ALGORITHMES ET STRUCTURES DE DONNÉES
+# CHAPITRE 27 : ALGORITHMES ET STRUCTURES DE DONNÉES
 
 ## 27.1 Recherche linéaire
 
@@ -3205,7 +3205,7 @@ void triBulle(List<int> liste) {
 
 ---
 
-# CHAPITRE 28 — PROJETS PRATIQUES
+# CHAPITRE 28 : PROJETS PRATIQUES
 
 ## Projet 1 : Gestionnaire de tâches
 
@@ -3221,19 +3221,19 @@ Utiliser `http` et `html` pour extraire des données d'un site web.
 
 ---
 
-# ANNEXE A — RÉPONSES DES EXERCICES
+# ANNEXE A : RÉPONSES DES EXERCICES
 
 Les solutions sont incluses dans chaque chapitre avec les balises `<details>`.
 
 ---
 
-# ANNEXE B — SOLUTIONS DES QUIZ
+# ANNEXE B : SOLUTIONS DES QUIZ
 
 Les réponses des quiz sont incluses dans chaque chapitre.
 
 ---
 
-# ANNEXE C — GLOSSAIRE
+# ANNEXE C : GLOSSAIRE
 
 - **Async** : Asynchrone, exécution non bloquante
 - **Await** : Attendre la complétion d'un Future
@@ -3246,7 +3246,7 @@ Les réponses des quiz sont incluses dans chaque chapitre.
 
 ---
 
-# ANNEXE D — RESSOURCES
+# ANNEXE D : RESSOURCES
 
 - [Documentation officielle Dart](https://dart.dev/guides)
 - [DartPad (éditeur en ligne)](https://dartpad.dev)
